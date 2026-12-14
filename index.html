@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chwila spokoju</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="karta">
+    <p class="nadtytul">mała strona na dobry dzień</p>
+    <h1>Chwila spokoju</h1>
+    <div class="linia"></div>
+
+    <p id="mysl" class="mysl">Zrób sobie herbatę. Reszta poczeka.</p>
+
+    <button id="przycisk" type="button">Kolejna myśl</button>
+
+    <p class="stopka">☕ &nbsp;oddychaj powoli&nbsp; ☕</p>
+  </main>
+
+  <script>
+    const mysli = [
+      "Zrób sobie herbatę. Reszta poczeka.",
+      "Nie wszystko musi być dziś skończone.",
+      "Małe kroki też prowadzą daleko.",
+      "Otwórz okno i weź głęboki oddech.",
+      "Dobre rzeczy lubią spokojne tempo.",
+      "Uśmiech to najprostsza ozdoba dnia.",
+      "Odpoczynek to też część pracy.",
+      "Dziś wystarczy zrobić jedną dobrą rzecz."
+    ];
+    let numer = 0;
+    document.getElementById("przycisk").addEventListener("click", () => {
+      numer = (numer + 1) % mysli.length;
+      const el = document.getElementById("mysl");
+      el.classList.remove("pojaw");
+      void el.offsetWidth;
+      el.textContent = mysli[numer];
+      el.classList.add("pojaw");
+    });
+  </script>
+</body>
+</html>
